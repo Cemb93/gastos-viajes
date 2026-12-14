@@ -712,3 +712,105 @@ button {
     box-shadow: none;
   }
 }
+
+/* =========================================
+   FORMATO FIJO PARA PDF E IMAGEN
+   Se activa únicamente durante la descarga.
+   ========================================= */
+
+.paper.export-mode {
+  width: 720px !important;
+  max-width: none !important;
+  min-width: 720px !important;
+  margin: 0 !important;
+  padding: 28px 28px 24px !important;
+  overflow: hidden !important;
+}
+
+/* Encabezado en formato de escritorio */
+.paper.export-mode .paper-header {
+  padding-right: 112px !important;
+}
+
+.paper.export-mode .paper-title {
+  font-size: 1.55rem !important;
+  letter-spacing: 0.12em !important;
+}
+
+.paper.export-mode .truck-icon {
+  position: absolute !important;
+  right: 0 !important;
+  top: 45px !important;
+  display: block !important;
+  margin-top: 0 !important;
+  font-size: 4.3rem !important;
+}
+
+/* Información del viaje */
+.paper.export-mode .paper-route {
+  margin: 30px 0 16px !important;
+}
+
+.paper.export-mode .paper-route > div {
+  grid-template-columns: 43% 1fr !important;
+}
+
+.paper.export-mode .paper-route span {
+  font-size: 0.82rem !important;
+  letter-spacing: 0.08em !important;
+}
+
+.paper.export-mode .paper-route strong {
+  font-size: 1rem !important;
+}
+
+/* Total y sección de gastos */
+.paper.export-mode .paper-total {
+  width: 56% !important;
+  margin: 18px 0 22px auto !important;
+}
+
+.paper.export-mode .paper-section-ribbon {
+  min-width: 34% !important;
+  margin: 0 0 16px 12% !important;
+}
+
+/* Mantener los gastos en dos columnas */
+.paper.export-mode .paper-expenses {
+  grid-template-columns: 1fr 1fr !important;
+  gap: 18px !important;
+}
+
+.paper.export-mode .paper-expense-column {
+  gap: 11px !important;
+}
+
+.paper.export-mode .paper-expense-row {
+  grid-template-columns: minmax(90px, 46%) minmax(0, 1fr) !important;
+  gap: 7px !important;
+}
+
+.paper.export-mode .paper-expense-label {
+  min-height: 33px !important;
+  padding: 5px 7px !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.07em !important;
+  overflow-wrap: anywhere !important;
+}
+
+.paper.export-mode .paper-expense-value {
+  font-size: 0.82rem !important;
+}
+
+/* Evitar que la vista previa móvil altere el diseño exportado */
+.paper.export-mode .paper-advance {
+  margin-top: 20px !important;
+}
+
+.paper.export-mode .paper-notes {
+  margin-top: 20px !important;
+}
+
+.paper.export-mode .paper-footer {
+  margin-top: 20px !important;
+}
