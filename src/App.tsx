@@ -59,145 +59,85 @@ export default function App() {
     } finally {
       paper.classList.remove('export-mode');
     }
-
-    // if (!documentRef.current) return;
-    // const canvas = await html2canvas(documentRef.current, { scale: 2, backgroundColor: '#fffdf8' });
-    // const link = document.createElement('a');
-    // const fileName = generateFileName(data.date, data.transportCompany);
-    // link.download = `${fileName}.png`;
-    // link.href = canvas.toDataURL('image/png');
-    // link.click();
   };
 
   const downloadPDF = async () => {
-  const paper = documentRef.current;
+    const paper = documentRef.current;
 
-  if (!paper) return;
+    if (!paper) return;
 
-  // Activa el diseño de escritorio para la descarga.
-  paper.classList.add('export-mode');
+    // Activa el diseño de escritorio para la descarga.
+    paper.classList.add('export-mode');
 
-  try {
-    // Captura el documento manteniendo las dos columnas.
-    const canvas = await html2canvas(paper, {
-      scale: 3,
-      backgroundColor: '#fffdf8',
-      useCORS: true,
-      width: 720,
-      windowWidth: 800,
-    });
+    try {
+      // Captura el documento manteniendo las dos columnas.
+      const canvas = await html2canvas(paper, {
+        scale: 3,
+        backgroundColor: '#fffdf8',
+        useCORS: true,
+        width: 720,
+        windowWidth: 800,
+      });
 
-    // Convierte la captura en imagen.
-    const image = canvas.toDataURL('image/png');
+      // Convierte la captura en imagen.
+      const image = canvas.toDataURL('image/png');
 
-    // Configuración del PDF.
-    const pdf = new jsPDF({
-      orientation: 'portrait',
-      unit: 'mm',
-      format: 'a4',
-    });
+      // Configuración del PDF.
+      const pdf = new jsPDF({
+        orientation: 'portrait',
+        unit: 'mm',
+        format: 'a4',
+      });
 
-    // Dimensiones de la página.
-    const margin = 10;
+      // Dimensiones de la página.
+      const margin = 10;
 
-    const pageWidth = pdf.internal.pageSize.getWidth();
-    const pageHeight = pdf.internal.pageSize.getHeight();
+      const pageWidth = pdf.internal.pageSize.getWidth();
+      const pageHeight = pdf.internal.pageSize.getHeight();
 
-    const availableWidth = pageWidth - margin * 2;
-    const availableHeight = pageHeight - margin * 2;
+      const availableWidth = pageWidth - margin * 2;
+      const availableHeight = pageHeight - margin * 2;
 
-    // Conserva las proporciones originales.
-    const aspectRatio = canvas.width / canvas.height;
+      // Conserva las proporciones originales.
+      const aspectRatio = canvas.width / canvas.height;
 
-    let imageWidth = availableWidth;
-    let imageHeight = imageWidth / aspectRatio;
+      let imageWidth = availableWidth;
+      let imageHeight = imageWidth / aspectRatio;
 
-    // Ajusta el documento si supera la altura disponible.
-    if (imageHeight > availableHeight) {
-      imageHeight = availableHeight;
-      imageWidth = imageHeight * aspectRatio;
+      // Ajusta el documento si supera la altura disponible.
+      if (imageHeight > availableHeight) {
+        imageHeight = availableHeight;
+        imageWidth = imageHeight * aspectRatio;
+      }
+
+      // Centra la imagen en la página.
+      const x = (pageWidth - imageWidth) / 2;
+      const y = margin;
+
+      // Inserta la imagen en el PDF.
+      pdf.addImage(
+        image,
+        'PNG',
+        x,
+        y,
+        imageWidth,
+        imageHeight,
+        undefined,
+        'FAST'
+      );
+
+      // Descarga con el nombre personalizado.
+      const fileName = generateFileName(data.date, data.transportCompany);
+      pdf.save(`${fileName}.pdf`);
+
+    } catch (error) {
+      console.error('Error al generar el PDF:', error);
+      alert('No fue posible generar el PDF. Intenta nuevamente.');
+
+    } finally {
+      // Restaura la vista previa original.
+      paper.classList.remove('export-mode');
     }
-
-    // Centra la imagen en la página.
-    const x = (pageWidth - imageWidth) / 2;
-    const y = margin;
-
-    // Inserta la imagen en el PDF.
-    pdf.addImage(
-      image,
-      'PNG',
-      x,
-      y,
-      imageWidth,
-      imageHeight,
-      undefined,
-      'FAST'
-    );
-
-    // Descarga con el nombre personalizado.
-    const fileName = generateFileName(data.date, data.transportCompany);
-    pdf.save(`${fileName}.pdf`);
-
-  } catch (error) {
-    console.error('Error al generar el PDF:', error);
-    alert('No fue posible generar el PDF. Intenta nuevamente.');
-
-  } finally {
-    // Restaura la vista previa original.
-    paper.classList.remove('export-mode');
-  }
-
-    // if (!documentRef.current) return;
-
-    // const canvas = await html2canvas(documentRef.current, {
-    //   scale: 3,
-    //   backgroundColor: "#fffdf8",
-    //   useCORS: true,
-    // });
-
-    // const image = canvas.toDataURL("image/png");
-
-    // const pdf = new jsPDF({
-    //   orientation: "portrait",
-    //   unit: "mm",
-    //   format: "a4",
-    // });
-
-    // const margin = 10;
-    // const pageWidth = pdf.internal.pageSize.getWidth();
-    // const pageHeight = pdf.internal.pageSize.getHeight();
-
-    // const availableWidth = pageWidth - margin * 2;
-    // const availableHeight = pageHeight - margin * 2;
-
-    // // Conservamos la proporción original del documento.
-    // const aspectRatio = canvas.width / canvas.height;
-
-    // let imageWidth = availableWidth;
-    // let imageHeight = imageWidth / aspectRatio;
-
-    // // Si no cabe verticalmente, reducimos el ancho proporcionalmente.
-    // if (imageHeight > availableHeight) {
-    //   imageHeight = availableHeight;
-    //   imageWidth = imageHeight * aspectRatio;
-    // }
-
-    // const x = (pageWidth - imageWidth) / 2;
-    // const y = margin;
-
-    // pdf.addImage(
-    //   image,
-    //   "PNG",
-    //   x,
-    //   y,
-    //   imageWidth,
-    //   imageHeight,
-    //   undefined,
-    //   "FAST"
-    // );
-
-    // const fileName = generateFileName(data.date, data.transportCompany);
-    // pdf.save(`${fileName}.pdf`);
   };
 
   const leftKeys: ExpenseKey[] = [
